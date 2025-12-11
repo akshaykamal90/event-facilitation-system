@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Student Dashboard</h2>
+
+<!-- Notifications -->
+<h4>Notifications</h4>
+{% if notifications %}
+<ul class="list-group mb-4">
+    {% for n in notifications %}
+    <li class="list-group-item">
+        {{ n.message }}
+        <span class="text-muted float-end">{{ n.sent_at }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No new notifications.</p>
+{% endif %}
+
+<hr>
+
+<!-- Upcoming Registered Events -->
+<h4>Upcoming Events You Registered For</h4>
+{% if upcoming_registered %}
+<ul class="list-group mb-4">
+    {% for e in upcoming_registered %}
+    <li class="list-group-item">
+        <b>{{ e.name }}</b> — {{ e.date }} at {{ e.time }}
+        <span class="text-muted"> | {{ e.department }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No upcoming registered events.</p>
+{% endif %}
+
+<hr>
+
+<!-- Available Events -->
+<h4>Events Available for Registration</h4>
+{% if available_events %}
+<ul class="list-group mb-4">
+    {% for e in available_events %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <b>{{ e.name }}</b> — {{ e.date }} at {{ e.time }}
+            <span class="text-muted"> | {{ e.department }}</span>
+        </div>
+        <a href="{% url 'register_event' e.pk %}" class="btn btn-sm btn-success">
+            Register
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No events available for registration.</p>
+{% endif %}
+
+<hr>
+
+<!-- Completed Events -->
+<h4>Completed Events You Attended</h4>
+{% if completed_events %}
+<ul class="list-group mb-4">
+    {% for e in completed_events %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <b>{{ e.name }}</b> — Completed on {{ e.date }}
+        </div>
+        {% if not e.feedbacks.filter(user=request.user).exists %}
+        <a href="{% url 'submit_feedback' e.pk %}" class="btn btn-sm btn-primary">
+            Submit Feedback
+        </a>
+        {% else %}
+        <span class="text-success">Feedback Submitted</span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No completed events yet.</p>
+{% endif %}
+
+{% endblock %}

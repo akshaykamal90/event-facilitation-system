@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{% if event %}Edit Event{% else %}Create / Propose Event{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% if is_teacher %}
+        <p><b>Note:</b> Your event will be submitted for approval.</p>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'event_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

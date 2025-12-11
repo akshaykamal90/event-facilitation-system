@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Feedback Summary: {{ event.name }}</h2>
+
+<h5 class="mt-3">Overall Rating</h5>
+
+{% if summary.count > 0 %}
+    <p>
+        ⭐ <b>{{ summary.avg_rating|floatformat:1 }}</b> / 5
+        ({{ summary.count }} feedbacks)
+    </p>
+{% else %}
+    <p class="text-muted">No feedback submitted yet.</p>
+{% endif %}
+
+<hr>
+
+<h4>Feedback Details</h4>
+
+{% if feedback_list %}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Submitted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fb in feedback_list %}
+        <tr>
+            <td>{{ fb.user.username }}</td>
+            <td>⭐ {{ fb.rating }}</td>
+            <td>{{ fb.comment|default:"No comment" }}</td>
+            <td>{{ fb.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No feedback available for this event.</p>
+{% endif %}
+
+{% endblock %}

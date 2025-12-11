@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="max-width:700px; margin-top:2rem;">
+
+    <h2 class="mb-4">Feedback for: {{ event.name }}</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>Date:</strong> {{ event.date }}</p>
+            <p><strong>Venue:</strong> {{ event.venue }}</p>
+            <p><strong>Description:</strong> {{ event.description|default:"No description." }}</p>
+        </div>
+    </div>
+
+    <form method="post" class="card p-4 shadow-sm">
+        {% csrf_token %}
+
+        <h5 class="mb-3">Your Rating</h5>
+
+        <!-- Star Rating UI -->
+        <div class="rating mb-4" style="font-size: 2rem; cursor: pointer;">
+            <span data-value="5" class="star">★</span>
+            <span data-value="4" class="star">★</span>
+            <span data-value="3" class="star">★</span>
+            <span data-value="2" class="star">★</span>
+            <span data-value="1" class="star">★</span>
+        </div>
+
+        <!-- Hidden field for Django form -->
+        <input type="hidden" name="rating" id="ratingInput">
+
+
+        <div class="mb-4">
+            <label class="form-label"><strong>Your Feedback (optional)</strong></label>
+            <textarea name="comment" class="form-control" rows="4" placeholder="Share your experience..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2">Submit Feedback</button>
+
+        <a href="{% url 'event_detail' event.id %}" class="btn btn-secondary w-100 mt-3">Cancel</a>
+
+    </form>
+
+</div>
+<script>
+    const stars = document.querySelectorAll(".star");
+    const ratingInput = document.getElementById("ratingInput");
+
+    stars.forEach(star => {
+        star.addEventListener("click", function () {
+            const rating = this.getAttribute("data-value");
+            ratingInput.value = rating;
+
+            // Highlight selected stars
+            stars.forEach(s => {
+                s.style.color = s.getAttribute("data-value") <= rating ? "#f1c40f" : "#ccc";
+            });
+        });
+    });
+</script>
+
+{% endblock %}

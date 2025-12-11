@@ -1,0 +1,30 @@
+{% extends "event_facilitation/base.html" %}
+{% block content %}
+
+<h2>Participants for {{ event.name }}</h2>
+
+<table class="table">
+    <tr>
+        <th>Participant</th>
+        <th>Registered At</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for reg in registrations %}
+    <tr>
+        <td>{{ reg.participant.username }}</td>
+        <td>{{ reg.registered_at }}</td>
+        <td>{{ reg.is_confirmed|yesno:"Confirmed,Not Confirmed" }}</td>
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="reg_id" value="{{ reg.id }}">
+                <button type="submit" class="btn btn-sm btn-warning">Toggle</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

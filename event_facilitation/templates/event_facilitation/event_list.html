@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Events</h2>
+
+{% if is_admin %}
+    <a href="{% url 'event_create' %}" class="btn btn-primary">+ Create Event</a>
+{% endif %}
+
+{% if is_teacher %}
+    <a href="{% url 'event_create' %}" class="btn btn-secondary">+ Propose Event</a>
+{% endif %}
+
+<hr>
+
+{% for event in events %}
+    <div class="event-card">
+        <h3>
+            <a href="{% url 'event_detail' event.id %}">{{ event.name }}</a>
+        </h3>
+
+        <p>Type: {{ event.get_event_type_display }}</p>
+        <p>Date: {{ event.date }} at {{ event.time }}</p>
+        <p>Status: {{ event.status }}</p>
+
+        {% if is_student %}
+            <a href="{% url 'register_event' event.id %}" class="btn btn-success">Register</a>
+        {% endif %}
+
+        {% if is_teacher and event.is_coordinator %}
+            <a href="{% url 'manage_participants' event.id %}" class="btn btn-info">
+                Manage Participants
+            </a>
+        {% endif %}
+
+        {% if is_admin %}
+            <a href="{% url 'approve_event' event.id %}" class="btn btn-warning">
+                Approve
+            </a>
+        {% endif %}
+    </div>
+    <hr>
+{% endfor %}
+
+{% endblock %}

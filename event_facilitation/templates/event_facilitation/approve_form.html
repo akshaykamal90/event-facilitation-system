@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="max-width:900px; margin-top:2rem;">
+
+    <h3 class="mb-3">Approve Event</h3>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="card-title">{{ event.name }}</h4>
+            <p class="card-text"><strong>Department:</strong> {{ event.department }}</p>
+            <p class="card-text"><strong>Date & Time:</strong> {{ event.date }} {% if event.time %} at {{ event.time }}{% endif %}</p>
+            <p class="card-text"><strong>Venue:</strong> {{ event.venue }}</p>
+            <p class="card-text"><strong>Created by:</strong> {{ event.created_by }}</p>
+
+            {% if event.description %}
+            <hr>
+            <p><strong>Description</strong></p>
+            <p>{{ event.description|linebreaks }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Show any messages (success / error) -->
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Approve form (POST) -->
+    <form method="post" class="card p-3">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="admin_notes" class="form-label"><strong>Admin notes (optional)</strong></label>
+            <textarea id="admin_notes" name="admin_notes" class="form-control" rows="4"
+                      placeholder="Enter any notes, conditions or instructions for this approval...">{% if event.admin_notes %}{{ event.admin_notes }}{% endif %}</textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Approve Event</button>
+
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

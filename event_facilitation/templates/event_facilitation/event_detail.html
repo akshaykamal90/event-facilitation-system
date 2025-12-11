@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ event.name }}</h2>
+
+<p>Type: {{ event.get_event_type_display }}</p>
+<p>Date: {{ event.date }} at {{ event.time }}</p>
+<p>Venue: {{ event.venue }}</p>
+<p>Status: {{ event.status }}</p>
+
+<hr>
+
+{% if is_student %}
+    <a href="{% url 'register_event' event.id %}" class="btn btn-success">Register</a>
+{% endif %}
+
+{% if is_teacher and user in event.coordinators.all %}
+    <a href="{% url 'manage_participants' event.id %}" class="btn btn-info">Manage Participants</a>
+{% endif %}
+
+{% if is_admin %}
+    <a href="{% url 'approve_event' event.id %}" class="btn btn-warning">Approve</a>
+{% endif %}
+
+{% endblock %}

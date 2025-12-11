@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Teacher Dashboard</h2>
+
+<!-- Pending Events -->
+<h4>Pending Event Proposals</h4>
+{% if pending_events %}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Venue</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for e in pending_events %}
+        <tr>
+            <td>{{ e.name }}</td>
+            <td>{{ e.date }}</td>
+            <td>{{ e.venue }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No pending events.</p>
+{% endif %}
+
+<hr>
+
+<!-- Events teacher coordinates -->
+<h4>Your Coordinated Events</h4>
+{% if coordinating_events %}
+<ul class="list-group mb-3">
+    {% for e in coordinating_events %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>
+            <b>{{ e.name }}</b> — {{ e.date }}
+        </span>
+        <a href="{% url 'manage_participants' e.pk %}" class="btn btn-sm btn-primary">
+            Manage Participants
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">You are not coordinating any events.</p>
+{% endif %}
+
+<hr>
+
+<!-- Upcoming events -->
+<h4>Upcoming Events You Coordinate</h4>
+{% if upcoming %}
+<ul class="list-group mb-3">
+    {% for e in upcoming %}
+    <li class="list-group-item">
+        <b>{{ e.name }}</b> — {{ e.date }} | {{ e.time }}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No upcoming events.</p>
+{% endif %}
+
+<hr>
+
+<!-- Completed -->
+<h4>Recently Completed Events</h4>
+{% if completed_events %}
+<ul class="list-group">
+    {% for e in completed_events %}
+    <li class="list-group-item">
+        <b>{{ e.name }}</b> — Completed on {{ e.date }}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No completed events yet.</p>
+{% endif %}
+
+<hr>
+
+<a class="btn btn-sm btn-info" href="{% url 'feedback_summary' e.pk %}">
+    View Feedback
+</a>
+
+
+<!-- Notifications -->
+<h4>Notifications</h4>
+{% if notifications %}
+<ul class="list-group">
+    {% for n in notifications %}
+    <li class="list-group-item">
+        {{ n.message }}
+        <span class="text-muted float-end">{{ n.sent_at }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No new notifications.</p>
+{% endif %}
+
+{% endblock %}
+
